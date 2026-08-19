@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends Game Zone — Table tennis in Bole, Addis Ababa. Open 24 hours.</title>
+<meta name="description" content="Table tennis in Bole, Addis Ababa. Reserve a table any hour, train with a former national-team coach, book private events and corporate tournaments. Open 24/7.">
+<meta name="theme-color" content="#070B14">
+<link rel="canonical" href="https://gamezone.yichalal.ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamezone.yichalal.ai/">
+<meta property="og:title" content="Friends Game Zone — table tennis in Bole, open 24 hours">
+<meta property="og:description" content="Reserve a table any hour. Coaching, group classes, leagues and private events. Bole, Addis Ababa.">
+
+<meta property="og:image" content="https://gamezone.yichalal.ai/media/paddles.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ── tokens ────────────────────────────────────────────────────────── */
+:root{
+  --bg:#070B14;
+  --surface:#0D1421;
+  --surface-2:#111A2B;
+  --edge:rgba(122,160,255,.15);
+  --edge-hi:rgba(122,160,255,.34);
+  --ink:#EEF2F8;
+  --dim:#8B9AB1;
+  --ball:#FF6A13;
+  --blue:#7AA0FF;
+  --pad:clamp(20px,4.5vw,64px);
+  --max:1200px;
+  --r:4px;
+  --d:"Archivo",system-ui,sans-serif;
+  --b:"Public Sans",system-ui,sans-serif;
+  --m:"IBM Plex Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:112px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--b);font-size:clamp(15px,1vw,16.5px);line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img,svg,video,iframe{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ball);outline-offset:3px}
+
+h1,h2,h3,.dsp{
+  font-family:var(--d);font-weight:900;font-variation-settings:"wdth" 120;
+  text-transform:uppercase;line-height:.9;letter-spacing:-.015em;margin:0;text-wrap:balance;
+}
+h1{font-size:clamp(2.7rem,8vw,6rem);line-height:.86}
+h2{font-size:clamp(1.9rem,4.6vw,3.4rem)}
+h3{font-size:clamp(1.02rem,1.5vw,1.24rem);letter-spacing:0}
+p{margin:0}
+.tag{font-family:var(--m);font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ball);display:block;margin-bottom:1.1rem}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.lede{color:var(--dim);font-size:clamp(1rem,1.4vw,1.12rem);max-width:56ch;margin-top:1.1rem}
+
+/* ── buttons ───────────────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  font-family:var(--m);font-size:.73rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;
+  padding:.95em 1.5em;border-radius:999px;border:1px solid var(--edge-hi);
+  background:transparent;color:var(--ink);cursor:pointer;
+  transition:transform .18s,background .18s,border-color .18s,color .18s;
+}
+.btn:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn-on{background:var(--ball);border-color:var(--ball);color:#180800}
+.btn-on:hover{background:#ff7d33;border-color:#ff7d33}
+.btn-sm{padding:.72em 1.15em;font-size:.68rem}
+
+/* ── announcement + nav ────────────────────────────────────────────── */
+.ann{background:var(--ball);color:#180800;overflow:hidden;height:34px;display:flex;align-items:center}
+.ann-track{display:flex;gap:3rem;white-space:nowrap;font-family:var(--m);font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;animation:slide 26s linear infinite}
+.ann-track span{flex:0 0 auto}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.nav{position:sticky;top:0;z-index:60;background:rgba(7,11,20,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}
+.nav-in{display:flex;align-items:center;gap:1.4rem;min-height:70px}
+.mark{display:flex;flex-direction:column;line-height:1;margin-right:auto}
+.mark b{font-family:var(--d);font-weight:900;font-variation-settings:"wdth" 124;text-transform:uppercase;font-size:1.16rem;letter-spacing:.01em}
+.mark i{font-style:normal;font-family:var(--m);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ball);margin-top:.3rem}
+.nav-links{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+.nav-links a{font-family:var(--m);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding-block:.5em;border-bottom:1.5px solid transparent}
+.nav-links a:hover{color:var(--ink);border-bottom-color:var(--ball)}
+.burger{display:none;background:none;border:1px solid var(--edge-hi);color:var(--ink);border-radius:var(--r);padding:.55em .75em;font-family:var(--m);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+
+/* ── sections ──────────────────────────────────────────────────────── */
+section{padding-block:clamp(3.6rem,7vw,6.4rem);position:relative}
+.head{max-width:60ch;margin-bottom:clamp(2rem,4.5vw,3.2rem)}
+.alt{background:var(--surface);border-block:1px solid var(--edge)}
+
+/* ── hero ──────────────────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;padding-block:clamp(3.4rem,8vw,6rem) clamp(3rem,6vw,5rem)}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(130% 90% at 50% 30%,transparent 25%,rgba(7,11,20,.9) 100%)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+.hero h1 em{font-style:normal;color:var(--ball)}
+.hero .lede{max-width:32ch;font-size:clamp(1.02rem,1.5vw,1.18rem)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:2rem}
+.hero-from{font-family:var(--m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:1.3rem}
+.hero-from b{color:var(--ink);font-weight:500}
+
+/* ── stat bar ──────────────────────────────────────────────────────── */
+.stats{border-block:1px solid var(--edge);background:var(--surface)}
+.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.stats li{padding:1.35rem var(--pad);border-left:1px solid var(--edge)}
+.stats li:first-child{border-left:0}
+.stats b{display:block;font-family:var(--d);font-weight:900;font-variation-settings:"wdth" 120;text-transform:uppercase;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1}
+.stats span{font-family:var(--m);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:block;margin-top:.45rem}
+.stats-wrap{max-width:var(--max);margin:0 auto}
+
+/* ── steps ─────────────────────────────────────────────────────────── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem);counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--edge);border-radius:var(--r);padding:clamp(1.3rem,2.2vw,1.8rem);counter-increment:s;position:relative}
+.step::before{content:"0" counter(s);font-family:var(--m);font-size:.7rem;letter-spacing:.14em;color:var(--ball);display:block;margin-bottom:1.6rem}
+.step svg{height:56px;width:auto;margin-bottom:1.2rem}
+.step h3{margin-bottom:.5rem}
+.step p{color:var(--dim);font-size:.96rem}
+
+/* ── cards ─────────────────────────────────────────────────────────── */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(.9rem,2vw,1.3rem)}
+.card{background:var(--surface);border:1px solid var(--edge);border-radius:var(--r);padding:clamp(1.3rem,2.2vw,1.8rem);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--edge-hi);transform:translateY(-3px)}
+.card .k{font-family:var(--m);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ball);margin-bottom:.8rem}
+.card h3{margin-bottom:.5rem}
+.card p{color:var(--dim);font-size:.96rem}
+.card .rate{margin-top:auto;padding-top:1.1rem;font-family:var(--m);font-size:.8rem;color:var(--ink)}
+
+/* ── split (coaching / events) ─────────────────────────────────────── */
+.split{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
+.split.flip>.art{order:2}
+.art{background:var(--surface-2);border:1px solid var(--edge);border-radius:var(--r);overflow:hidden}
+.art svg,.art img,.art video,.art iframe{width:100%;aspect-ratio:4/3;object-fit:cover;border:0}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:1.4rem 0 0}
+.chips li{font-family:var(--m);font-size:.66rem;letter-spacing:.08em;padding:.4em .75em;border:1px solid var(--edge);border-radius:999px;color:var(--dim)}
+.mini{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.85rem}
+.mini li{display:flex;gap:.8rem;align-items:flex-start;font-size:.98rem;color:var(--dim)}
+.mini b{color:var(--ink);font-weight:600;font-family:var(--b)}
+.mini li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--ball);margin-top:.55em}
+
+/* ── pricing ───────────────────────────────────────────────────────── */
+.rate-table{border:1px solid var(--edge);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.rate-row{display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center;padding:1.15rem clamp(1.1rem,2.2vw,1.8rem);border-top:1px solid var(--edge)}
+.rate-row:first-child{border-top:0}
+.rate-row b{font-family:var(--b);font-weight:600;font-size:1.02rem;display:block}
+.rate-row span{color:var(--dim);font-size:.9rem}
+.rate-row s{text-decoration:none;font-family:var(--m);font-size:clamp(1rem,1.8vw,1.2rem);color:var(--ball);white-space:nowrap}
+.rate-row s u{text-decoration:none;display:block;font-size:.62rem;letter-spacing:.14em;color:var(--dim);text-align:right}
+.note{font-family:var(--m);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:1.3rem}
+
+/* ── gallery ───────────────────────────────────────────────────────── */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(.8rem,1.6vw,1.1rem)}
+.tile{background:var(--surface-2);border:1px solid var(--edge);border-radius:var(--r);overflow:hidden}
+.tile svg,.tile img,.tile video{width:100%;aspect-ratio:4/3;object-fit:cover}
+.tile figcaption{font-family:var(--m);font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);padding:.8rem .9rem}
+.feature{margin-top:clamp(.8rem,1.6vw,1.1rem);background:var(--surface-2);border:1px solid var(--edge);border-radius:var(--r);overflow:hidden}
+.feature svg,.feature img,.feature video,.feature iframe{width:100%;aspect-ratio:16/9;object-fit:cover;border:0}
+/* video facade — the iframe only loads when you click */
+.feature.video{position:relative}
+.play{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;position:relative;line-height:0}
+.play img{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s;filter:saturate(.85) brightness(.72)}
+.play:hover img{transform:scale(1.03);filter:saturate(1) brightness(.85)}
+.play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:var(--ball);display:grid;place-items:center;transition:transform .25s}
+.play-btn::after{content:"";width:0;height:0;border-left:20px solid #180800;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px}
+.play:hover .play-btn{transform:translate(-50%,-50%) scale(1.08)}
+.play-label{position:absolute;left:clamp(1rem,2vw,1.6rem);bottom:clamp(.9rem,2vw,1.4rem);font-family:var(--m);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);line-height:1}
+
+/* ── visit ─────────────────────────────────────────────────────────── */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,2.6vw,1.8rem)}
+.panel{background:var(--surface);border:1px solid var(--edge);border-radius:var(--r);padding:clamp(1.4rem,2.4vw,2rem)}
+.kv{margin:0;display:grid;gap:1.1rem}
+.kv dt{font-family:var(--m);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.kv dd{margin:.3rem 0 0;font-size:1.02rem}
+.kv a{border-bottom:1px solid var(--ball);padding-bottom:1px}
+.kv a:hover{color:var(--ball)}
+.hours{font-family:var(--d);font-weight:900;font-variation-settings:"wdth" 120;text-transform:uppercase;font-size:clamp(1.7rem,4vw,2.6rem);line-height:.9;margin:0 0 .6rem}
+
+/* ── faq ───────────────────────────────────────────────────────────── */
+.faq{border-top:1px solid var(--edge)}
+.faq details{border-bottom:1px solid var(--edge)}
+.faq summary{list-style:none;cursor:pointer;padding:1.25rem 2.5rem 1.25rem 0;position:relative;font-weight:600;font-size:1.02rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.4rem;top:1.05rem;font-family:var(--m);font-size:1.2rem;color:var(--ball)}
+.faq details[open] summary::after{content:"–"}
+.faq summary:hover{color:var(--ball)}
+.faq p{color:var(--dim);padding:0 3rem 1.4rem 0;font-size:.98rem}
+
+/* ── reserve form ──────────────────────────────────────────────────── */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f{display:flex;flex-direction:column;gap:.45rem}
+.f.full{grid-column:1/-1}
+.f label{font-family:var(--m);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.f input,.f select,.f textarea{font-family:var(--b);font-size:1rem;color:var(--ink);background:rgba(238,242,248,.05);border:1px solid var(--edge);border-radius:2px;padding:.82em .9em;width:100%}
+.f textarea{min-height:88px;resize:vertical}
+.f input:hover,.f select:hover,.f textarea:hover{border-color:var(--edge-hi)}
+.f select option{color:#070B14}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.msg{grid-column:1/-1;font-family:var(--m);font-size:.7rem;letter-spacing:.06em;color:var(--ball);min-height:1.1em}
+.tiny{grid-column:1/-1;font-family:var(--m);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+
+/* ── footer ────────────────────────────────────────────────────────── */
+footer{border-top:1px solid var(--edge);background:var(--surface);padding-block:clamp(2.4rem,5vw,3.4rem)}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;padding-bottom:2.2rem;border-bottom:1px solid var(--edge)}
+.foot-top h4{font-family:var(--m);font-size:.64rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 1rem}
+.foot-top ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;font-size:.95rem}
+.foot-top a:hover{color:var(--ball)}
+.foot-bot{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;align-items:center;padding-top:1.4rem;font-family:var(--m);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.foot-bot .sp{margin-left:auto}
+.social{display:flex;gap:.5rem}
+.social a{width:34px;height:34px;border:1px solid var(--edge);border-radius:50%;display:grid;place-items:center;font-family:var(--m);font-size:.66rem;color:var(--dim)}
+.social a:hover{border-color:var(--ball);color:var(--ball)}
+
+/* ── reveal ────────────────────────────────────────────────────────── */
+.up{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.up.in{opacity:1;transform:none}
+
+/* ── responsive ────────────────────────────────────────────────────── */
+@media (max-width:960px){
+  .hero-in,.split,.two,.steps,.foot-top{grid-template-columns:1fr}
+  .split.flip>.art{order:0}
+  .hero-art{max-width:420px}
+  .steps{gap:.9rem}
+}
+@media (max-width:720px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--surface);border-bottom:1px solid var(--edge);padding:.4rem var(--pad) 1rem}
+  .nav-links.open{display:flex}
+  .nav-links a{padding-block:.9em;border-bottom:1px solid var(--edge)}
+  .burger{display:inline-flex}
+  .nav .btn-nav{display:none}
+  .form,.gal{grid-template-columns:1fr}
+  .stats li{border-left:0;border-top:1px solid var(--edge)}
+  .stats li:first-child{border-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .up{opacity:1;transform:none;transition:none}
+  .btn:hover,.card:hover{transform:none}
+  .ann-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ann" role="status">
+  <div class="ann-track" id="annTrack"></div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="#top"><b>Friends</b><i>Game Zone</i></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#play">Play</a></li>
+      <li><a href="#coaching">Coaching</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-on btn-sm btn-nav" href="#reserve">Reserve a table</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div>
+      <span class="tag">Bole · Addis Ababa · open 24 hours</span>
+      <h1>Table tennis,<br><em>any hour.</em></h1>
+      <p class="lede">Reserve a table at 6 a.m. or 3 a.m. Coaching, classes and tournaments from a former national-team player.</p>
+      <div class="hero-cta">
+        <a class="btn btn-on" href="#reserve">Reserve a table</a>
+        <a class="btn js-tel" href="tel:+251708029422">Call us</a>
+      </div>
+      <p class="hero-from">From <b>150 Br / hour</b> for members</p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 300" role="presentation">
+        <path d="M14 214 C 70 96, 128 96, 176 176 C 214 240, 262 240, 306 168" fill="none" stroke="#FF6A13" stroke-width="2" stroke-dasharray="7 10" opacity=".8"/>
+        <line x1="8" y1="248" x2="332" y2="248" stroke="#EEF2F8" stroke-width="2" opacity=".4"/>
+        <g opacity=".4">
+          <rect x="140" y="214" width="60" height="34" fill="none" stroke="#EEF2F8" stroke-width="1.5"/>
+          <line x1="170" y1="214" x2="170" y2="248" stroke="#EEF2F8" stroke-width="1.5"/>
+        </g>
+        <g transform="rotate(-24 236 118)">
+          <ellipse cx="236" cy="104" rx="52" ry="58" fill="#EEF2F8"/>
+          <ellipse cx="236" cy="104" rx="44" ry="50" fill="#0D1421"/>
+          <ellipse cx="236" cy="104" rx="44" ry="50" fill="none" stroke="#FF6A13" stroke-width="2" opacity=".6"/>
+          <rect x="227" y="158" width="18" height="66" rx="8" fill="#EEF2F8"/>
+        </g>
+        <circle cx="60" cy="150" r="13" fill="#FF6A13"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stats-wrap">
+    <ul>
+      <li><b>24/7</b><span>Open every hour</span></li>
+      <li><b>3</b><span>Full-size tables</span></li>
+      <li><b>15th</b><span>Floor, next to the gym</span></li>
+      <li><b>All levels</b><span>First-timers to club players</span></li>
+    </ul>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head up">
+      <span class="tag">How it works</span>
+      <h2>Three steps, no membership needed.</h2>
+      <p class="lede">Reserve on WhatsApp, come up to the fifteenth floor, and play. We keep the paddles and balls.</p>
+    </div>
+    <div class="steps">
+      <article class="step up">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="16" y="8" width="48" height="64" rx="7" fill="none" stroke="#7AA0FF" stroke-width="2"/><line x1="30" y1="24" x2="50" y2="24" stroke="#EEF2F8" stroke-width="2"/><line x1="30" y1="36" x2="50" y2="36" stroke="#EEF2F8" stroke-width="2" opacity=".5"/><circle cx="40" cy="56" r="9" fill="#FF6A13"/></svg>
+        <h3>Send a time</h3>
+        <p>Message us on WhatsApp with the hour you want. We confirm, usually within minutes.</p>
+      </article>
+      <article class="step up">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="14" y="14" width="52" height="52" rx="5" fill="none" stroke="#7AA0FF" stroke-width="2"/><line x1="14" y1="40" x2="66" y2="40" stroke="#7AA0FF" stroke-width="2" opacity=".5"/><path d="M32 56 l8-10 8 10" fill="none" stroke="#EEF2F8" stroke-width="2"/><circle cx="40" cy="26" r="7" fill="#FF6A13"/></svg>
+        <h3>Come to floor 15</h3>
+        <p>Rayuma Building in Bole. Take the lift to 15 and turn right, same floor as the gym.</p>
+      </article>
+      <article class="step up">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M12 60 L68 60 L58 34 L22 34 Z" fill="none" stroke="#7AA0FF" stroke-width="2"/><line x1="40" y1="34" x2="40" y2="60" stroke="#EEF2F8" stroke-width="2" opacity=".7"/><path d="M20 22 q20 -14 40 4" fill="none" stroke="#FF6A13" stroke-width="2" stroke-dasharray="4 6"/><circle cx="62" cy="24" r="7" fill="#FF6A13"/></svg>
+        <h3>Play</h3>
+        <p>Paddles and balls are ours. Pay by cash, telebirr or transfer when you arrive.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="play" class="alt">
+  <div class="wrap">
+    <div class="head up">
+      <span class="tag">What's on</span>
+      <h2>Play, train, or compete.</h2>
+      <p class="lede">Everything runs around the clock. Bring shoes you can move in.</p>
+    </div>
+    <div class="grid">
+      <article class="card up">
+        <span class="k">Open play</span>
+        <h3>Just play</h3>
+        <p>Take a table with friends for an hour or three. No membership, no lesson, no fuss.</p>
+        <span class="rate">300 Br / hour · 150 Br members</span>
+      </article>
+      <article class="card up">
+        <span class="k">One to one</span>
+        <h3>Private coaching</h3>
+        <p>Grip, service, footwork and spin, at whatever level you walk in with. In Amharic or English.</p>
+        <span class="rate">600 Br / hour</span>
+      </article>
+      <article class="card up">
+        <span class="k">Small groups</span>
+        <h3>Group classes</h3>
+        <p>Two sessions a week with players at your level, so you get real rallies instead of chasing the ball.</p>
+        <span class="rate">4,000 Br / month</span>
+      </article>
+      <article class="card up">
+        <span class="k">Kids</span>
+        <h3>Juniors &amp; after school</h3>
+        <p>Coached sessions for children, plus holiday camps in the summer break. Parents can wait or play.</p>
+        <span class="rate">Ask for the schedule</span>
+      </article>
+      <article class="card up">
+        <span class="k">Membership</span>
+        <h3>Become a member</h3>
+        <p>Half-price play, first call on tables at busy hours, and entry to members-only nights.</p>
+        <span class="rate">3,000 Br / month</span>
+      </article>
+      <article class="card up">
+        <span class="k">Compete</span>
+        <h3>League &amp; tournaments</h3>
+        <p>A running ladder, doubles nights and a weekend bracket. Every level gets its own draw.</p>
+        <span class="rate">Free for members</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="coaching">
+  <div class="wrap split">
+    
+    <figure class="art up" style="margin:0">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Illustration of the coaching corner with a basket of balls"><rect width="400" height="300" fill="#111A2B"/><ellipse cx="200" cy="248" rx="122" ry="18" fill="#0D1421"/><path d="M140 248 q60 -84 120 -14" fill="none" stroke="#FF6A13" stroke-width="2" stroke-dasharray="6 9"/><g transform="rotate(-18 132 168)"><ellipse cx="132" cy="152" rx="40" ry="45" fill="#EEF2F8"/><ellipse cx="132" cy="152" rx="33" ry="38" fill="#111A2B"/><rect x="124" y="196" width="15" height="52" rx="7" fill="#EEF2F8"/></g><g fill="#FF6A13"><circle cx="292" cy="222" r="8"/><circle cx="312" cy="236" r="8"/><circle cx="276" cy="240" r="8"/><circle cx="300" cy="252" r="8"/></g><path d="M264 214 q42 -10 62 4 l-8 46 q-24 10 -48 0 Z" fill="none" stroke="#7AA0FF" stroke-width="1.5"/></svg>
+    </figure>
+    <div class="up">
+      <span class="tag">Coaching</span>
+      <h2>Trained by someone who's played for Ethiopia.</h2>
+      <p class="lede">Tekalign spent four years training full-time at the Ethiopian Youth Sports Academy, played club and national level, and represented Ethiopia at the All-Africa Games. He coaches everyone here — first-timers included.</p>
+      <ul class="chips">
+        <li>National team</li>
+        <li>All-Africa Games, Morocco</li>
+        <li>12 academy medals</li>
+        <li>Amharic &amp; English</li>
+      </ul>
+      <div class="hero-cta">
+        <a class="btn btn-on btn-sm" href="#reserve">Book a lesson</a>
+        <a class="btn btn-sm" href="#pricing">See rates</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="events" class="alt">
+  <div class="wrap split flip">
+    
+    <figure class="art up" style="margin:0">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a tournament bracket board"><rect width="400" height="300" fill="#111A2B"/><rect x="40" y="40" width="320" height="220" fill="#0D1421" stroke="#7AA0FF" stroke-width="1.5"/><g stroke="#EEF2F8" stroke-width="1.4" opacity=".65" fill="none"><path d="M70 82 h50 v34 h50"/><path d="M70 116 h50"/><path d="M70 176 h50 v34 h50"/><path d="M70 210 h50"/><path d="M170 116 h40 v47 h40"/><path d="M170 210 h40 v-47 h40"/></g><rect x="250" y="158" width="62" height="10" rx="5" fill="#FF6A13"/><g fill="#7AA0FF" opacity=".5"><rect x="70" y="76" width="34" height="4"/><rect x="70" y="110" width="34" height="4"/><rect x="70" y="170" width="34" height="4"/><rect x="70" y="204" width="34" height="4"/></g></svg>
+    </figure>
+    <div class="up">
+      <span class="tag">Events &amp; partnerships</span>
+      <h2>Bring the whole office. Or the whole class.</h2>
+      <p class="lede">We hand over the floor, set the brackets, and run the day. You pick the date.</p>
+      <ul class="mini">
+        <li><span><b>Private hire.</b> Birthdays, graduations and team nights — the room, the tables, a coach on hand.</span></li>
+        <li><span><b>Corporate cup.</b> A one-day tournament for your company, scoreboard and trophy included.</span></li>
+        <li><span><b>Schools &amp; camps.</b> We bring tables and coaching to sports days and holiday programmes.</span></li>
+        <li><span><b>Brand partners.</b> Sponsor a league night or put your name on the room. Talk to us.</span></li>
+      </ul>
+      <div class="hero-cta">
+        <a class="btn btn-on btn-sm" href="#reserve">Plan an event</a>
+        <a class="btn btn-sm js-wa-plain">Message on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="head up">
+      <span class="tag">Pricing</span>
+      <h2>All of it, on one page.</h2>
+      <p class="lede">No joining fee, no equipment charge, and the same rate at 2 a.m. as at 2 p.m.</p>
+    </div>
+    <div class="rate-table up">
+      <div class="rate-row"><div><b>Open play</b><span>Per table, per hour</span></div><s>300 <u>Birr / hour</u></s></div>
+      <div class="rate-row"><div><b>Open play — members</b><span>Per table, per hour</span></div><s>150 <u>Birr / hour</u></s></div>
+      <div class="rate-row"><div><b>Private coaching</b><span>One to one with the head coach</span></div><s>600 <u>Birr / hour</u></s></div>
+      <div class="rate-row"><div><b>Group classes</b><span>Two sessions a week, small group</span></div><s>4,000 <u>Birr / month</u></s></div>
+      <div class="rate-row"><div><b>Membership</b><span>Half-price play, table priority, members' nights</span></div><s>3,000 <u>Birr / month</u></s></div>
+      <div class="rate-row"><div><b>Private hire &amp; corporate events</b><span>Whole floor, brackets run by us</span></div><s>Ask <u>we'll quote</u></s></div>
+    </div>
+    <p class="note up">Paddles and balls included · Cash, telebirr or bank transfer</p>
+  </div>
+</section>
+
+<section id="room" class="alt">
+  <div class="wrap">
+    <div class="head up">
+      <span class="tag">The room</span>
+      <h2>Fifteen floors above Bole.</h2>
+      <p class="lede">Full-size tables with proper room behind the baseline, barriers between courts, and the city out the window.</p>
+    </div>
+    <div class="gal">
+      
+      <figure class="tile up" style="margin:0">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a match table seen from the end"><rect width="400" height="300" fill="#111A2B"/><path d="M60 210 L340 210 L300 120 L100 120 Z" fill="#0D1421" stroke="#7AA0FF" stroke-width="1.5"/><line x1="200" y1="120" x2="200" y2="210" stroke="#EEF2F8" stroke-width="1.5" opacity=".8"/><rect x="88" y="152" width="224" height="26" fill="#0B1220" opacity=".9"/><g stroke="#EEF2F8" stroke-width=".7" opacity=".45"><line x1="88" y1="158" x2="312" y2="158"/><line x1="88" y1="166" x2="312" y2="166"/><line x1="88" y1="174" x2="312" y2="174"/></g><circle cx="252" cy="98" r="9" fill="#FF6A13"/><path d="M60 210 L60 252 M340 210 L340 252" stroke="#7AA0FF" stroke-width="1.5"/></svg>
+        <figcaption>Table 1 · match play</figcaption>
+      </figure>
+      
+      <figure class="tile up" style="margin:0">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Illustration of the city skyline from the fifteenth floor"><rect width="400" height="300" fill="#111A2B"/><rect x="34" y="30" width="332" height="240" fill="#0D1421" stroke="#7AA0FF" stroke-width="1.5"/><g fill="#0A101C"><rect x="60" y="160" width="44" height="110"/><rect x="116" y="120" width="36" height="150"/><rect x="164" y="182" width="52" height="88"/><rect x="228" y="104" width="40" height="166"/><rect x="280" y="150" width="60" height="120"/></g><g fill="#FF6A13" opacity=".9"><rect x="128" y="140" width="6" height="6"/><rect x="140" y="164" width="6" height="6"/><rect x="240" y="126" width="6" height="6"/><rect x="252" y="176" width="6" height="6"/><rect x="296" y="172" width="6" height="6"/><rect x="72" y="196" width="6" height="6"/></g><line x1="200" y1="30" x2="200" y2="270" stroke="#7AA0FF" stroke-width="1.5" opacity=".5"/><circle cx="330" cy="72" r="12" fill="#FF6A13"/></svg>
+        <figcaption>The view from 15</figcaption>
+      </figure>
+      
+      <figure class="tile up" style="margin:0">
+        <img src="media/paddles.jpg" alt="Two red paddles and a white ball resting on a blue table beside the net" loading="lazy" width="1024" height="683">
+        <figcaption>Paddles &amp; balls on us</figcaption>
+      </figure>
+      
+      <figure class="tile up" style="margin:0">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a night session under the lights"><rect width="400" height="300" fill="#111A2B"/><g stroke="#7AA0FF" stroke-width="1.5" opacity=".6"><line x1="120" y1="0" x2="120" y2="52"/><line x1="280" y1="0" x2="280" y2="52"/></g><g fill="#EEF2F8" opacity=".9"><ellipse cx="120" cy="58" rx="26" ry="9"/><ellipse cx="280" cy="58" rx="26" ry="9"/></g><path d="M94 67 L146 67 L200 190 L40 190 Z" fill="#FF6A13" opacity=".07"/><path d="M254 67 L306 67 L360 190 L200 190 Z" fill="#FF6A13" opacity=".07"/><path d="M70 236 L330 236 L290 168 L110 168 Z" fill="#0D1421" stroke="#7AA0FF" stroke-width="1.5"/><line x1="200" y1="168" x2="200" y2="236" stroke="#EEF2F8" stroke-width="1.5" opacity=".7"/><circle cx="200" cy="128" r="10" fill="#FF6A13"/><text x="200" y="278" fill="#8B9AB1" font-family="monospace" font-size="16" text-anchor="middle" letter-spacing="4">03:00</text></svg>
+        <figcaption>Late sessions</figcaption>
+      </figure>
+    </div>
+
+    <figure class="feature video up" style="margin-top:1rem">
+      <button class="play" data-yt="zt9emvSlceE" aria-label="Play the video">
+        <img src="media/paddles.jpg" alt="" loading="lazy" width="1024" height="683">
+        <span class="play-btn" aria-hidden="true"></span>
+        <span class="play-label">Watch</span>
+      </button>
+    </figure>
+    <p class="note up">More photos and video go up as the room comes together — every drawing here is a slot we swap out.</p>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="head up">
+      <span class="tag">Visit</span>
+      <h2>Bole. Fifteenth floor. Any hour.</h2>
+    </div>
+    <div class="two">
+      <div class="panel up">
+        <h3>Where to find us</h3>
+        <dl class="kv" style="margin-top:1.2rem">
+          <div><dt>Address</dt><dd class="js-addr">Rayuma Building, 15th floor<br>Shoa Dabo, Bole<br>Addis Ababa</dd></div>
+          <div><dt>Landmark</dt><dd>Same floor as the gym — lift to 15, then right.</dd></div>
+          <div><dt>Directions</dt><dd><a class="js-map" href="#" target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
+        </dl>
+      </div>
+      <div class="panel up">
+        <h3>Hours &amp; contact</h3>
+        <p class="hours" style="margin-top:1.2rem">Open<br>24 hours</p>
+        <dl class="kv" style="margin-top:1.4rem">
+          <div><dt>Days</dt><dd>Every day, holidays included</dd></div>
+          <div><dt>Phone &amp; WhatsApp</dt><dd><a class="js-tel js-tel-t" href="#">+251 70 802 9422</a></dd></div>
+          <div><dt>Email</dt><dd><a class="js-mail js-mail-t" href="#">email</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="head up">
+      <span class="tag">FAQ</span>
+      <h2>Before you come up.</h2>
+    </div>
+    <div class="faq up">
+      <details><summary>Do I need to reserve?</summary><p>No, you can walk in. But at evenings and weekends all three tables fill up, so a reservation saves you waiting.</p></details>
+      <details><summary>I've never played. Is that fine?</summary><p>Completely. Most people who book a first lesson have never held a paddle properly. Ask for a beginner session and you'll be rallying the same hour.</p></details>
+      <details><summary>Do I bring my own paddle?</summary><p>Only if you want to. Paddles and balls are included in every rate. Serious players are welcome to bring their own blade.</p></details>
+      <details><summary>Are you really open all night?</summary><p>Yes — every hour, every day. Late reservations are best confirmed by phone rather than message, so someone is expecting you.</p></details>
+      <details><summary>Can I bring kids?</summary><p>Yes. We run coached junior sessions and holiday camps, and children can play open sessions with an adult.</p></details>
+      <details><summary>How do I pay?</summary><p>Cash, telebirr, or bank transfer on arrival. Monthly memberships and classes are paid at the start of the month.</p></details>
+      <details><summary>Is it only table tennis?</summary><p>For now. Snooker and console gaming are next as we build out the floor — tell us what you'd want up here.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="wrap">
+    <div class="head up">
+      <span class="tag">Reserve a table</span>
+      <h2>Tell us when. We'll confirm.</h2>
+      <p class="lede">This writes the message for you and opens WhatsApp or email. For a table in the next hour, call instead — that's faster.</p>
+    </div>
+    <div class="form up">
+      <div class="f"><label for="n">Name</label><input id="n" type="text" autocomplete="name"></div>
+      <div class="f"><label for="p">Phone</label><input id="p" type="tel" autocomplete="tel" placeholder="09…"></div>
+      <div class="f"><label for="w">When</label><input id="w" type="text" placeholder="Friday, 9pm"></div>
+      <div class="f"><label for="k">What for</label>
+        <select id="k">
+          <option>Open play</option><option>Private coaching</option><option>Group classes</option>
+          <option>Junior session</option><option>Membership</option>
+          <option>Private hire or corporate event</option><option>Partnership enquiry</option>
+        </select>
+      </div>
+      <div class="f"><label for="q">How many playing</label><input id="q" type="number" min="1" max="60" value="2"></div>
+      <div class="f"><label for="t">Table hours</label><input id="t" type="text" placeholder="1 hour"></div>
+      <div class="f full"><label for="x">Anything else</label><textarea id="x" placeholder="First time playing, need a coach, celebrating something…"></textarea></div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <div class="acts">
+        <button class="btn btn-on" id="wa" type="button">Send on WhatsApp</button>
+        <button class="btn" id="em" type="button">Send by email</button>
+        <a class="btn js-tel" href="#">Call instead</a>
+      </div>
+      <p class="tiny">Nothing is stored on this page.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="mark" href="#top" style="margin-bottom:1rem"><b>Friends</b><i>Game Zone</i></a>
+        <p style="color:var(--dim);font-size:.95rem;max-width:34ch;margin-top:1rem">Table tennis in Bole, Addis Ababa. Open every hour of every day. More games coming as we build out the floor.</p>
+        <div class="social" style="margin-top:1.4rem">
+          <a class="js-ig" href="#" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+          <a class="js-tg" href="#" aria-label="Telegram" target="_blank" rel="noopener">TG</a>
+          <a class="js-tk" href="#" aria-label="TikTok" target="_blank" rel="noopener">TT</a>
+        </div>
+      </div>
+      <div>
+        <h4>Play</h4>
+        <ul>
+          <li><a href="#play">Open play</a></li>
+          <li><a href="#coaching">Coaching</a></li>
+          <li><a href="#play">Group classes</a></li>
+          <li><a href="#play">Membership</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="#events">Private events</a></li>
+          <li><a href="#events">Corporate cup</a></li>
+          <li><a href="#events">Partnerships</a></li>
+          <li><a href="#visit">Visit us</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span id="yr">2026</span> Friends Game Zone</span>
+      <a class="js-tel js-tel-t" href="#">+251 70 802 9422</a>
+      <a class="js-mail js-mail-t" href="#">email</a>
+      <span class="sp">Bole · Addis Ababa</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═════════════ SITE — edit here only ═════════════ */
+const SITE = {
+  name        : "Friends Game Zone",
+  phoneShow   : "+251 70 802 9422",
+  phoneDial   : "+251708029422",
+  whatsapp    : "251708029422",          // digits only
+  email       : "legesse.mulubrhan@gmail.com",
+  addressHTML : "Rayuma Building, 15th floor<br>Shoa Dabo, Bole<br>Addis Ababa",
+  mapQuery    : "Rayuma Building Bole Addis Ababa",
+  instagram   : "",                       // e.g. "https://instagram.com/…"
+  telegram    : "",
+  tiktok      : "",
+  announce    : [
+    "Open 24 hours · Bole, 15th floor",
+    "Reserve a table on WhatsApp",
+    "Corporate tournaments now booking"
+  ]
+};
+
+/* apply */
+document.querySelectorAll(".js-tel").forEach(a => a.href = "tel:" + SITE.phoneDial);
+document.querySelectorAll(".js-tel-t").forEach(a => a.textContent = SITE.phoneShow);
+document.querySelectorAll(".js-mail").forEach(a => a.href = "mailto:" + SITE.email);
+document.querySelectorAll(".js-mail-t").forEach(a => a.textContent = SITE.email);
+document.querySelectorAll(".js-addr").forEach(e => e.innerHTML = SITE.addressHTML);
+document.querySelectorAll(".js-map").forEach(a =>
+  a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SITE.mapQuery));
+document.querySelectorAll(".js-wa-plain").forEach(a =>
+  a.href = "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent("Hello " + SITE.name + " — I'd like to ask about an event."));
+[["js-ig",SITE.instagram],["js-tg",SITE.telegram],["js-tk",SITE.tiktok]].forEach(([c,u]) => {
+  document.querySelectorAll("." + c).forEach(a => u ? a.href = u : a.remove());
+});
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* announcement marquee — doubled so the loop is seamless */
+(function(){
+  const t = document.getElementById("annTrack");
+  const line = SITE.announce.map(s => `<span>${s}</span>`).join("");
+  t.innerHTML = line + line;
+})();
+
+/* ═════════════ hero: live 3D table surface ═════════════ */
+(function scene(){
+  const cv = document.getElementById("bg"); if(!cv) return;
+  const g  = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W,H,DPR,balls=[],t=0,aim=0,cur=0,live=true;
+  const SP=2.4, DEPTH=44, FLOOR=1.85;
+
+  function resize(){
+    DPR = Math.min(2, devicePixelRatio || 1);
+    const r = cv.getBoundingClientRect();
+    W = cv.width  = Math.max(1, Math.floor(r.width  * DPR));
+    H = cv.height = Math.max(1, Math.floor(r.height * DPR));
+    balls = Array.from({length: r.width < 700 ? 10 : 22}, () => ball(Math.random()*DEPTH));
+  }
+  function ball(z){
+    return { x:(Math.random()-.5)*20, y:(Math.random()-.5)*6-.5, z:z||DEPTH,
+             r:.05+Math.random()*.07, s:.026+Math.random()*.05 };
+  }
+  const F = () => 1.05*H;
+  const px = (x,z) => W/2 + (x*F())/z;
+  const py = (y,z) => H*.62 + (y*F())/z;
+
+  function frame(){
+    g.clearRect(0,0,W,H);
+    cur += (aim-cur)*.05;
+    const yaw = cur*.1;
+
+    for(let i=-9;i<=9;i++){
+      const x0 = i*SP - yaw*3, zn=1.5, zf=DEPTH;
+      const gr = g.createLinearGradient(px(x0,zn),py(FLOOR,zn),px(x0,zf),py(FLOOR,zf));
+      gr.addColorStop(0,"rgba(122,160,255,0)");
+      gr.addColorStop(.2,"rgba(122,160,255,.28)");
+      gr.addColorStop(1,"rgba(122,160,255,0)");
+      g.strokeStyle=gr; g.lineWidth=DPR;
+      g.beginPath(); g.moveTo(px(x0,zn),py(FLOOR,zn)); g.lineTo(px(x0,zf),py(FLOOR,zf)); g.stroke();
+    }
+    const drift = still ? 0 : (t*.5)%SP;
+    for(let k=0;k<Math.floor(DEPTH/SP);k++){
+      const z = 1.7 + k*SP - drift; if(z<1.3) continue;
+      const a = Math.max(0,.3*(1-z/DEPTH))*Math.min(1,(z-1.3)/3);
+      g.strokeStyle="rgba(122,160,255,"+a.toFixed(3)+")"; g.lineWidth=DPR;
+      g.beginPath(); g.moveTo(px(-9*SP-yaw*3,z),py(FLOOR,z)); g.lineTo(px(9*SP-yaw*3,z),py(FLOOR,z)); g.stroke();
+    }
+    const cx=-yaw*3, zn=1.5, zf=DEPTH;
+    const cg=g.createLinearGradient(px(cx,zn),py(FLOOR,zn),px(cx,zf),py(FLOOR,zf));
+    cg.addColorStop(0,"rgba(255,106,19,0)");
+    cg.addColorStop(.22,"rgba(255,106,19,.48)");
+    cg.addColorStop(1,"rgba(255,106,19,0)");
+    g.strokeStyle=cg; g.lineWidth=1.6*DPR;
+    g.beginPath(); g.moveTo(px(cx,zn),py(FLOOR,zn)); g.lineTo(px(cx,zf),py(FLOOR,zf)); g.stroke();
+
+    balls.sort((a,b)=>b.z-a.z);
+    for(const b of balls){
+      if(!still){ b.z -= b.s; if(b.z<1.4) Object.assign(b, ball(DEPTH)); }
+      const sx=px(b.x-yaw*2,b.z), sy=py(b.y+Math.sin(t*.6+b.x)*.09,b.z);
+      const rr=Math.max(1,(b.r*F())/b.z), a=Math.min(.85,1.1*(1-b.z/DEPTH));
+      if(a<=0) continue;
+      const rg=g.createRadialGradient(sx-rr*.3,sy-rr*.35,rr*.1,sx,sy,rr);
+      rg.addColorStop(0,"rgba(255,193,145,"+a.toFixed(3)+")");
+      rg.addColorStop(1,"rgba(255,106,19,"+(a*.85).toFixed(3)+")");
+      g.fillStyle=rg; g.beginPath(); g.arc(sx,sy,rr,0,6.2832); g.fill();
+    }
+  }
+  function loop(){ if(live){ t+=.016; frame(); } requestAnimationFrame(loop); }
+
+  addEventListener("resize", () => { resize(); frame(); });
+  addEventListener("pointermove", e => { aim = (e.clientX/innerWidth - .5)*2; }, {passive:true});
+  document.addEventListener("visibilitychange", () => { live = !document.hidden; });
+  new IntersectionObserver(es => { live = es[0].isIntersecting && !document.hidden; })
+    .observe(cv);   /* stop drawing once the hero scrolls away */
+
+  resize();
+  still ? frame() : loop();
+})();
+
+/* ═════════════ nav ═════════════ */
+(function nav(){
+  const b = document.getElementById("burger"), l = document.getElementById("navLinks");
+  b.addEventListener("click", () => {
+    const open = l.classList.toggle("open");
+    b.setAttribute("aria-expanded", String(open));
+    b.textContent = open ? "Close" : "Menu";
+  });
+  l.addEventListener("click", e => {
+    if(e.target.tagName === "A"){ l.classList.remove("open"); b.textContent = "Menu"; b.setAttribute("aria-expanded","false"); }
+  });
+})();
+
+/* ═════════════ video: load YouTube only on click ═════════════ */
+document.querySelectorAll(".play").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const id = btn.dataset.yt;
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id +
+            "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+    f.title = "Friends Game Zone video";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+  });
+});
+
+/* ═════════════ reveal ═════════════ */
+(function reveal(){
+  const items = document.querySelectorAll(".up");
+  if(!("IntersectionObserver" in window)){ items.forEach(i=>i.classList.add("in")); return; }
+  const io = new IntersectionObserver(es => {
+    es.forEach((e,i) => { if(e.isIntersecting){ setTimeout(()=>e.target.classList.add("in"), i*60); io.unobserve(e.target); } });
+  }, {threshold:.15, rootMargin:"0px 0px -40px 0px"});
+  items.forEach(i => io.observe(i));
+})();
+
+/* ═════════════ reservation: WhatsApp or email ═════════════ */
+(function reserve(){
+  const msg = document.getElementById("msg");
+  const v = id => (document.getElementById(id).value || "").trim();
+
+  function body(){
+    const name = v("n"), phone = v("p");
+    if(!name || !phone){
+      msg.textContent = "Add your name and phone so we can confirm the table.";
+      document.getElementById(name ? "p" : "n").focus();
+      return null;
+    }
+    msg.textContent = "";
+    return [
+      "Table reservation — " + SITE.name,
+      "Name: "    + name,
+      "Phone: "   + phone,
+      "For: "     + v("k"),
+      "When: "    + (v("w") || "to confirm"),
+      "Players: " + (v("q") || "1"),
+      v("t") ? "Hours: " + v("t") : "",
+      v("x") ? "Notes: " + v("x") : ""
+    ].filter(Boolean).join("\n");
+  }
+
+  document.getElementById("wa").addEventListener("click", () => {
+    const b = body(); if(!b) return;
+    open("https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(b), "_blank", "noopener");
+  });
+  document.getElementById("em").addEventListener("click", () => {
+    const b = body(); if(!b) return;
+    location.href = "mailto:" + SITE.email
+      + "?subject=" + encodeURIComponent("Table reservation — " + v("n"))
+      + "&body="    + encodeURIComponent(b);
+  });
+})();
+</script>
+</body>
+</html>
